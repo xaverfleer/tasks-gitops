@@ -1,8 +1,9 @@
 name: Update deployment manifest
 
-# on:
-#   push:
-#     branches: ["main", "k8s"]
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
 
 jobs:
   build:
