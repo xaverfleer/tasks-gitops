@@ -1,0 +1,37 @@
+name: Update deployment manifest
+
+# on:
+#   push:
+#     branches: ["main", "k8s"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    # Required to allow GitHub to issue an OIDC token
+    # permissions:
+    #   contents: "read"
+    #   id-token: "write"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Get image name
+        run: |
+          mkdir -p tmp
+          git ls-remote https://github.com/xaverfleer/tasks.git --refs main | awk '{print substr($1, 0, 10)}' > tmp/short-hash.txt
+          echo europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:$(cat tmp/short-hash.txt) > tmp/image-name.txt
+          echo $(cat tmp/image-name.txt);
+
+      # - name: Authenticate to Google Cloud
+      #   uses: google-github-actions/auth@v3
+      #   with:
+      #     workload_identity_provider: "projects/19925588352/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
+      #     service_account: "github-service-account@xav-tasks-project.iam.gserviceaccount.com"
+
+      # - name: Push to Google Cloud registry
+      #   run: |
+      #     gcloud auth configure-docker europe-west6-docker.pkg.dev --quiet
+      #     docker image tag $(cat tmp/image-name.txt) europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/$(cat tmp/image-name.txt)
+      #     docker push europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/$(cat tmp/image-name.txt)
