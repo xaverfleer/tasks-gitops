@@ -22,8 +22,12 @@ jobs:
           rm kustomization.yaml
 
       - name: Push if tasks-app.yaml changed
-        if: ${{ git status -s | grep tasks-app.yaml }}
         run: |
-          git add tasks-app.yaml;
-          git commit -m 'Update image tag to $(TAG)'
-          git push;
+          if git status -s | grep -qF tasks-app.yaml
+            then
+           .  git add tasks-app.yaml
+              git commit -m 'Update image tag to $(TAG)'
+              git push
+            else
+              echo 'tasks-app.yaml is unchanged'
+          fi
