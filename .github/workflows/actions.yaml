@@ -30,7 +30,7 @@ jobs:
               git add tasks-app.yaml
               git config user.name "Workflow Bot" 
               git config user.email "xaver.fleer@gmail.com"
-              git commit -m 'Update image tag to $(TAG)'
+              git commit -m "Update image tag to $(TAG)"
               git push
             else
               echo 'tasks-app.yaml is unchanged'
