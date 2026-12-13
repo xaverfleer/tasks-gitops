@@ -5,6 +5,9 @@ permissions:
 on:
   push:
     branches: ["main"]
+  repository_dispatch:
+    types:
+      - update-deployment-manifest
   workflow_dispatch:
 
 jobs:
