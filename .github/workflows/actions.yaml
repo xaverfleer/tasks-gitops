@@ -13,6 +13,8 @@ jobs:
 
     steps:
       - name: Checkout repository
+        with:
+          ref: main
         uses: actions/checkout@v7
 
       - name: Update image
