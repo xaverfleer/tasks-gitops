@@ -1,4 +1,6 @@
 name: Update deployment manifest
+permissions:
+  contents: write
 
 on:
   push:
