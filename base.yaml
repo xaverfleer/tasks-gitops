@@ -15,17 +15,17 @@ spec:
         app: tasks-app
     spec:
       containers:
-      - image: europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:latest
-        imagePullPolicy: Always
-        name: tasks-app
-        ports:
-        - containerPort: 8080
-        resources:
-          limits:
-            cpu: 500m
-            memory: 1Gi
-          requests:
-            cpu: 100m
-            memory: 128Mi
+        - image: europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:latest
+          imagePullPolicy: IfNotPresent
+          name: tasks-app
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: 500m
+              memory: 1Gi
+            requests:
+              cpu: 100m
+              memory: 128Mi
       imagePullSecrets:
-      - name: artifact-registry-secret
+        - name: artifact-registry-secret
