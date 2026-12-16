@@ -15,7 +15,7 @@ spec:
         app: tasks-app
     spec:
       containers:
-      - image: europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:81f29605d7
+      - image: europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:d3a395a353
         imagePullPolicy: Always
         name: tasks-app
         ports:
