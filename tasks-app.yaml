@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - image: europe-west6-docker.pkg.dev/xav-tasks-project/tasks-docker-repo/tasks:99b64c248b
-        imagePullPolicy: Always
+        imagePullPolicy: IfNotPresent
         name: tasks-app
         ports:
         - containerPort: 8080
